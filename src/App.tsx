@@ -8,13 +8,13 @@ import { DestinationCard } from './components/DestinationCard';
 import { LocationModal } from './components/LocationModal';
 import { ActiveDirections } from './components/ActiveDirections';
 import { IndoorGuidance } from './components/IndoorGuidance';
-import { BUILDINGS } from './data/campusData';
+import { BUILDINGS, CAMPUS_GATES } from './data/campusData';
 import type { Building, CampusGate, CustomWalkingRoute, Floor, Room, SearchableItem } from './types/campus';
 
 export function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  // No pre-selected building on load — user taps a building or searches to begin
+  // Selected Building state
   const [selectedBuilding, setSelectedBuilding] = useState<Building | null>(null);
   const [selectedFloor, setSelectedFloor] = useState<Floor | null>(null);
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
@@ -27,7 +27,7 @@ export function App() {
     room: Room | null;
   } | null>(null);
 
-  // Modals & Panels
+  // Modals & Navigation state
   const [isFloorPlanOpen, setIsFloorPlanOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
@@ -38,9 +38,9 @@ export function App() {
   // Handle building selection from map or search
   const handleSelectBuilding = (building: Building) => {
     setSelectedBuilding(building);
-    const firstFloor = building.floors[0] || null;
+    const firstFloor = building.floors?.[0] || null;
     setSelectedFloor(firstFloor);
-    setSelectedRoom(firstFloor?.rooms[0] || null);
+    setSelectedRoom(firstFloor?.rooms?.[0] || null);
     setDestinationItem(null);
   };
 
@@ -53,25 +53,30 @@ export function App() {
 
     const targetFloor =
       targetBuilding.floors.find((f) => f.id === item.floorId) ||
-      targetBuilding.floors[0];
+      targetBuilding.floors[0] || null;
     setSelectedFloor(targetFloor);
 
     const targetRoom =
-      targetFloor.rooms.find((r) => r.id === item.roomId) || null;
+      targetFloor?.rooms.find((r) => r.id === item.roomId) || null;
     setSelectedRoom(targetRoom);
 
     // Open Destination Card
-    setDestinationItem({
-      title: item.title,
-      building: targetBuilding,
-      floor: targetFloor,
-      room: targetRoom,
-    });
+    if (targetFloor) {
+      setDestinationItem({
+        title: item.title,
+        building: targetBuilding,
+        floor: targetFloor,
+        room: targetRoom,
+      });
+    }
   };
 
-  // Request directions flow
+  // Start walking guide directly
   const handleStartDirections = () => {
-    setIsLocationModalOpen(true);
+    if (!userLocation) {
+      setUserLocation(CAMPUS_GATES[0].coords);
+    }
+    setIsNavigating(true);
   };
 
   // Grant GPS Geolocation
@@ -87,18 +92,19 @@ export function App() {
           setIsNavigating(true);
         },
         () => {
-          // Fallback to Exit Gate 1 coordinates on Main Road
-          setUserLocation({ lat: 7.01302, lng: 125.49685 });
+          // Fallback to Exit Gate 1 (Main Road)
+          setUserLocation(CAMPUS_GATES[0].coords);
           setIsNavigating(true);
-        }
+        },
+        { timeout: 8000 }
       );
     } else {
-      setUserLocation({ lat: 7.01302, lng: 125.49685 });
+      setUserLocation(CAMPUS_GATES[0].coords);
       setIsNavigating(true);
     }
   };
 
-  // Manual Gate Selection (No GPS needed)
+  // Manual Gate Selection (Gate 1 - Gate 6)
   const handleSelectManualGate = (gate: CampusGate) => {
     setIsLocationModalOpen(false);
     setUserLocation(gate.coords);
@@ -111,6 +117,8 @@ export function App() {
       <Header
         onResetView={() => {
           setSelectedBuilding(null);
+          setSelectedFloor(null);
+          setSelectedRoom(null);
           setDestinationItem(null);
           setIsNavigating(false);
         }}
@@ -118,14 +126,20 @@ export function App() {
 
       {/* Main Map View Area */}
       <div className="relative flex-1 w-full h-full overflow-hidden">
-        {/* Full-bleed Campus Map (Real Satellite Air View) */}
+        {/* Full-bleed Campus Map */}
         <CampusMap
           selectedBuilding={selectedBuilding}
           onSelectBuilding={handleSelectBuilding}
           userLocation={userLocation}
           isNavigating={isNavigating}
           destinationBuilding={selectedBuilding}
-          onLocateMe={handleStartDirections}
+          onLocateMe={() => {
+            if (selectedBuilding) {
+              handleStartDirections();
+            } else {
+              setIsLocationModalOpen(true);
+            }
+          }}
           onActiveRouteChanged={setActiveWalkingRoute}
         />
 
@@ -149,6 +163,7 @@ export function App() {
               activeRoute={activeWalkingRoute}
               onStopDirections={() => setIsNavigating(false)}
               onOpenIndoorGuidance={() => setIsIndoorGuidanceOpen(true)}
+              onChangeGate={() => setIsLocationModalOpen(true)}
             />
           </div>
         )}
@@ -171,7 +186,7 @@ export function App() {
         {/* Building Details Bottom Sheet (When building is selected and not navigating) */}
         {!isNavigating && !destinationItem && selectedBuilding && (
           <div className="absolute bottom-0 left-0 right-0 z-30 flex justify-center pointer-events-none">
-            <div className="pointer-events-auto w-full">
+            <div className="pointer-events-auto w-full max-w-lg md:max-w-md">
               <BuildingDrawer
                 building={selectedBuilding}
                 selectedFloorId={selectedFloor?.id || null}
@@ -183,14 +198,18 @@ export function App() {
                 onSelectRoom={(room) => setSelectedRoom(room)}
                 onOpenFloorPlan={() => setIsFloorPlanOpen(true)}
                 onRequestDirections={handleStartDirections}
-                onClose={() => setSelectedBuilding(null)}
+                onClose={() => {
+                  setSelectedBuilding(null);
+                  setSelectedFloor(null);
+                  setSelectedRoom(null);
+                }}
               />
             </div>
           </div>
         )}
       </div>
 
-      {/* Floor Plan Modal */}
+      {/* Floor Plan & Classrooms Layout Modal */}
       {isFloorPlanOpen && selectedBuilding && selectedFloor && (
         <FloorPlanModal
           building={selectedBuilding}
@@ -206,10 +225,10 @@ export function App() {
         />
       )}
 
-      {/* Location Access Pre-permission Dialog */}
-      {isLocationModalOpen && selectedBuilding && (
+      {/* Starting Location / Gate Modal */}
+      {isLocationModalOpen && (
         <LocationModal
-          destinationBuilding={selectedBuilding}
+          destinationBuilding={selectedBuilding || BUILDINGS[0]}
           onGrantPermission={handleGrantPermission}
           onSelectManualGate={handleSelectManualGate}
           onClose={() => setIsLocationModalOpen(false)}

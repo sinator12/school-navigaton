@@ -8,6 +8,7 @@ interface ActiveDirectionsProps {
   activeRoute?: CustomWalkingRoute | null;
   onStopDirections: () => void;
   onOpenIndoorGuidance: () => void;
+  onChangeGate?: () => void;
 }
 
 export const ActiveDirections: React.FC<ActiveDirectionsProps> = ({
@@ -16,6 +17,7 @@ export const ActiveDirections: React.FC<ActiveDirectionsProps> = ({
   activeRoute,
   onStopDirections,
   onOpenIndoorGuidance,
+  onChangeGate,
 }) => {
   const [hasArrived, setHasArrived] = useState(false);
   const [currentStepIdx, setCurrentStepIdx] = useState(0);
@@ -93,13 +95,24 @@ export const ActiveDirections: React.FC<ActiveDirectionsProps> = ({
                 WALKING GUIDE · STEP {currentStepIdx + 1} OF {steps.length}
               </span>
             </div>
-            <button
-              onClick={onStopDirections}
-              className="text-xs font-bold text-[#C84B4B] hover:bg-[#C84B4B]/10 px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1"
-            >
-              <X className="w-3.5 h-3.5" />
-              <span>Stop</span>
-            </button>
+            <div className="flex items-center gap-2">
+              {onChangeGate && (
+                <button
+                  onClick={onChangeGate}
+                  className="text-[11px] font-bold text-[#2878D0] hover:bg-[#2878D0]/10 px-2 py-0.5 rounded-lg transition-colors flex items-center gap-1"
+                  title="Change starting gate or use GPS"
+                >
+                  <span>📍 Change Gate</span>
+                </button>
+              )}
+              <button
+                onClick={onStopDirections}
+                className="text-xs font-bold text-[#C84B4B] hover:bg-[#C84B4B]/10 px-2 py-0.5 rounded-lg transition-colors flex items-center gap-1"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Exit</span>
+              </button>
+            </div>
           </div>
 
           {/* Turn Instruction Block */}

@@ -23,10 +23,10 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
   onRequestDirections,
   onClose,
 }) => {
-  // Current active floor
+  const floors = building.floors || [];
   const currentFloor =
-    building.floors.find((f) => f.id === selectedFloorId) ||
-    building.floors[0] ||
+    floors.find((f) => f.id === selectedFloorId) ||
+    floors[0] ||
     null;
 
   return (
@@ -66,40 +66,42 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
       {/* Content */}
       <div className="p-4 overflow-y-auto flex-1 space-y-4">
         {/* Floor Selection Chips */}
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#617184]">
-              Select Floor Level
-            </span>
-            <span className="text-xs text-[#617184]">
-              {building.floors.length} Floors available
-            </span>
+        {floors.length > 0 && (
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#617184]">
+                Select Floor Level
+              </span>
+              <span className="text-xs text-[#617184]">
+                {floors.length} {floors.length === 1 ? 'Floor' : 'Floors'} available
+              </span>
+            </div>
+            <div className="flex gap-2">
+              {floors.map((floor) => {
+                const isSelected = floor.id === currentFloor?.id;
+                return (
+                  <button
+                    key={floor.id}
+                    onClick={() => onSelectFloor(floor)}
+                    className={`flex-1 py-2 px-3 rounded-xl font-bold text-xs flex flex-col items-center justify-center transition-all border ${
+                      isSelected
+                        ? 'bg-[#277A5B] text-white border-[#277A5B] shadow-md scale-[1.02]'
+                        : 'bg-[#F6F8F7] text-[#17324D] border-[#DCE3E7] hover:border-[#277A5B]'
+                    }`}
+                  >
+                    <span className="text-sm">{floor.order}F</span>
+                    <span className="text-[10px] font-normal opacity-90 truncate max-w-full">
+                      {floor.label.split(' ')[0]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div className="flex gap-2">
-            {building.floors.map((floor) => {
-              const isSelected = floor.id === currentFloor?.id;
-              return (
-                <button
-                  key={floor.id}
-                  onClick={() => onSelectFloor(floor)}
-                  className={`flex-1 py-2.5 px-3 rounded-xl font-bold text-xs flex flex-col items-center justify-center transition-all border ${
-                    isSelected
-                      ? 'bg-[#277A5B] text-white border-[#277A5B] shadow-md scale-[1.02]'
-                      : 'bg-[#F6F8F7] text-[#17324D] border-[#DCE3E7] hover:border-[#277A5B]'
-                  }`}
-                >
-                  <span className="text-sm">{floor.order}F</span>
-                  <span className="text-[10px] font-normal opacity-90 truncate max-w-full">
-                    {floor.label.split(' ')[0]}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        )}
 
         {/* Rooms / Sections in current floor */}
-        {currentFloor && (
+        {currentFloor && currentFloor.rooms && currentFloor.rooms.length > 0 && (
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-[#617184]">
@@ -113,7 +115,7 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
             <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
               {currentFloor.rooms.map((room) => {
                 const isSelected = selectedRoom?.id === room.id;
-                const isYakan = room.name === 'Yakan';
+                const isYakan = room.name === 'Yakan' || room.name.includes('Yakan');
                 return (
                   <div
                     key={room.id}
@@ -158,7 +160,7 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
           className="w-full bg-[#17324D] hover:bg-[#1f4265] text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
         >
           <Layers className="w-4 h-4 text-[#F2B544]" />
-          <span>View Floor Plan Layout</span>
+          <span>View Floor Plan & Classrooms Layout</span>
         </button>
 
         <button
@@ -166,7 +168,7 @@ export const BuildingDrawer: React.FC<BuildingDrawerProps> = ({
           className="w-full bg-[#277A5B] hover:bg-[#20674c] text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all"
         >
           <Navigation className="w-4 h-4" />
-          <span>Get Directions to {selectedRoom ? selectedRoom.name : building.shortName}</span>
+          <span>Start Walking Guide to {selectedRoom ? selectedRoom.name : building.shortName}</span>
         </button>
       </div>
     </div>
