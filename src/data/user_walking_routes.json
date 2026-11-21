@@ -1,0 +1,923 @@
+[
+  {
+    "id": "exit-gate-1_to_building-14",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-14",
+    "name": "Exit Gate 1 (Main Road) → Building 14 (Grade 8)",
+    "waypoints": [
+      {
+        "lat": 7.012472,
+        "lng": 125.497561
+      },
+      {
+        "lat": 7.012394,
+        "lng": 125.497649
+      },
+      {
+        "lat": 7.012394,
+        "lng": 125.497649
+      },
+      {
+        "lat": 7.012288,
+        "lng": 125.49756
+      },
+      {
+        "lat": 7.012288,
+        "lng": 125.49756
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Gate 1 (Main Road) and walk past the Gymnasium on your left.",
+        "landmark": "Gymnasium",
+        "distanceMeters": 25
+      },
+      {
+        "id": "s2",
+        "instruction": "Follow the covered corridor walkway south toward the central courtyard.",
+        "landmark": "Covered Walkway",
+        "distanceMeters": 30
+      },
+      {
+        "id": "s3",
+        "instruction": "Turn right into Building 14 North Entrance. Section Yakan (Rm 101) is on the ground floor.",
+        "landmark": "Building 14 Entrance",
+        "distanceMeters": 15
+      }
+    ],
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 14 (Grade 8)"
+  },
+  {
+    "id": "exit-gate-2_to_building-14",
+    "fromGateId": "exit-gate-2",
+    "toBuildingId": "building-14",
+    "name": "Gate 2 (West Side) → Building 14 (Grade 8)",
+    "waypoints": [
+      {
+        "lat": 7.012073,
+        "lng": 125.497145
+      },
+      {
+        "lat": 7.01214,
+        "lng": 125.49726
+      },
+      {
+        "lat": 7.01222,
+        "lng": 125.49742
+      },
+      {
+        "lat": 7.012303,
+        "lng": 125.497552
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter via Gate 2 on the west perimeter near Building 9.",
+        "landmark": "Gate 2 Entrance",
+        "distanceMeters": 20
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed east along the paved walkway between Building 10 and Building 13.",
+        "landmark": "Main Walkway",
+        "distanceMeters": 35
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 14 North Entrance directly ahead.",
+        "landmark": "Building 14 Entrance",
+        "distanceMeters": 20
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-3_to_building-14",
+    "fromGateId": "exit-gate-3",
+    "toBuildingId": "building-14",
+    "name": "Gate 3 (South Perimeter) → Building 14 (Grade 8)",
+    "waypoints": [
+      {
+        "lat": 7.011486,
+        "lng": 125.497931
+      },
+      {
+        "lat": 7.01168,
+        "lng": 125.49792
+      },
+      {
+        "lat": 7.01188,
+        "lng": 125.49782
+      },
+      {
+        "lat": 7.01211,
+        "lng": 125.49768
+      },
+      {
+        "lat": 7.012303,
+        "lng": 125.497552
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Gate 3 behind Building 5 on the south perimeter.",
+        "landmark": "Gate 3",
+        "distanceMeters": 25
+      },
+      {
+        "id": "s2",
+        "instruction": "Walk north along the main corridor passing the School Canteen on your left.",
+        "landmark": "School Canteen",
+        "distanceMeters": 45
+      },
+      {
+        "id": "s3",
+        "instruction": "Continue north across the central courtyard toward Building 14 Entrance.",
+        "landmark": "Building 14 Entrance",
+        "distanceMeters": 30
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-2",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-2",
+    "name": "Exit Gate 1 (Main Road) → Building 2",
+    "waypoints": [
+      {
+        "lat": 7.012489,
+        "lng": 125.497566
+      },
+      {
+        "lat": 7.012411,
+        "lng": 125.497648
+      },
+      {
+        "lat": 7.012312,
+        "lng": 125.497573
+      },
+      {
+        "lat": 7.012015,
+        "lng": 125.497949
+      },
+      {
+        "lat": 7.012015,
+        "lng": 125.497947
+      },
+      {
+        "lat": 7.012021,
+        "lng": 125.497947
+      },
+      {
+        "lat": 7.011869,
+        "lng": 125.497915
+      },
+      {
+        "lat": 7.011854,
+        "lng": 125.497941
+      },
+      {
+        "lat": 7.011707,
+        "lng": 125.497901
+      },
+      {
+        "lat": 7.011707,
+        "lng": 125.497901
+      },
+      {
+        "lat": 7.01159,
+        "lng": 125.498214
+      },
+      {
+        "lat": 7.011608,
+        "lng": 125.498226
+      },
+      {
+        "lat": 7.011604,
+        "lng": 125.49825
+      },
+      {
+        "lat": 7.011604,
+        "lng": 125.49825
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the covered walkway.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s2",
+        "instruction": "Turn toward Bldg 2 entrance.",
+        "landmark": "Entrance"
+      }
+    ],
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 2"
+  },
+  {
+    "id": "exit-gate-1_to_function-room",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "function-room",
+    "name": "Exit Gate 1 (Main Road) → Function Room",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Function Room",
+    "waypoints": [
+      {
+        "lat": 7.012482,
+        "lng": 125.497554
+      },
+      {
+        "lat": 7.012393,
+        "lng": 125.497648
+      },
+      {
+        "lat": 7.012313,
+        "lng": 125.497577
+      },
+      {
+        "lat": 7.012018,
+        "lng": 125.497942
+      },
+      {
+        "lat": 7.012034,
+        "lng": 125.498009
+      },
+      {
+        "lat": 7.011912,
+        "lng": 125.49817
+      },
+      {
+        "lat": 7.011912,
+        "lng": 125.49817
+      },
+      {
+        "lat": 7.011907,
+        "lng": 125.498209
+      },
+      {
+        "lat": 7.011907,
+        "lng": 125.498209
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Function Rm.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Function Room entrance.",
+        "landmark": "Function Rm Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-10",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-10",
+    "name": "Exit Gate 1 (Main Road) → Building 10",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 10",
+    "waypoints": [
+      {
+        "lat": 7.012475,
+        "lng": 125.49756
+      },
+      {
+        "lat": 7.012392,
+        "lng": 125.497649
+      },
+      {
+        "lat": 7.012384,
+        "lng": 125.497582
+      },
+      {
+        "lat": 7.012384,
+        "lng": 125.497582
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 10.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 10 entrance.",
+        "landmark": "Bldg 10 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-13",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-13",
+    "name": "Exit Gate 1 (Main Road) → Building 13",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 13",
+    "waypoints": [
+      {
+        "lat": 7.012475,
+        "lng": 125.497558
+      },
+      {
+        "lat": 7.012398,
+        "lng": 125.497634
+      },
+      {
+        "lat": 7.012219,
+        "lng": 125.497471
+      },
+      {
+        "lat": 7.012193,
+        "lng": 125.497497
+      },
+      {
+        "lat": 7.012177,
+        "lng": 125.497475
+      },
+      {
+        "lat": 7.012177,
+        "lng": 125.497475
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 13.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 13 entrance.",
+        "landmark": "Bldg 13 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-12",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-12",
+    "name": "Exit Gate 1 (Main Road) → Building 12",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 12",
+    "waypoints": [
+      {
+        "lat": 7.012482,
+        "lng": 125.497566
+      },
+      {
+        "lat": 7.012482,
+        "lng": 125.497566
+      },
+      {
+        "lat": 7.01241,
+        "lng": 125.497646
+      },
+      {
+        "lat": 7.012122,
+        "lng": 125.497395
+      },
+      {
+        "lat": 7.012099,
+        "lng": 125.497418
+      },
+      {
+        "lat": 7.012083,
+        "lng": 125.497395
+      },
+      {
+        "lat": 7.012083,
+        "lng": 125.497395
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 12.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 12 entrance.",
+        "landmark": "Bldg 12 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-5",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-5",
+    "name": "Exit Gate 1 (Main Road) → Building 5",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 5",
+    "waypoints": [
+      {
+        "lat": 7.012485,
+        "lng": 125.497566
+      },
+      {
+        "lat": 7.012408,
+        "lng": 125.497649
+      },
+      {
+        "lat": 7.012315,
+        "lng": 125.497572
+      },
+      {
+        "lat": 7.012013,
+        "lng": 125.497948
+      },
+      {
+        "lat": 7.011869,
+        "lng": 125.497914
+      },
+      {
+        "lat": 7.011854,
+        "lng": 125.49794
+      },
+      {
+        "lat": 7.011717,
+        "lng": 125.497904
+      },
+      {
+        "lat": 7.0117,
+        "lng": 125.497888
+      },
+      {
+        "lat": 7.0117,
+        "lng": 125.497888
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 5.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 5 entrance.",
+        "landmark": "Bldg 5 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_utility-bldg",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "utility-bldg",
+    "name": "Exit Gate 1 (Main Road) → Utility Building",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Utility Building",
+    "waypoints": [
+      {
+        "lat": 7.012493,
+        "lng": 125.497569
+      },
+      {
+        "lat": 7.012413,
+        "lng": 125.49765
+      },
+      {
+        "lat": 7.012314,
+        "lng": 125.497573
+      },
+      {
+        "lat": 7.012012,
+        "lng": 125.497957
+      },
+      {
+        "lat": 7.012012,
+        "lng": 125.497957
+      },
+      {
+        "lat": 7.01187,
+        "lng": 125.497911
+      },
+      {
+        "lat": 7.011858,
+        "lng": 125.497941
+      },
+      {
+        "lat": 7.011705,
+        "lng": 125.497903
+      },
+      {
+        "lat": 7.011705,
+        "lng": 125.497903
+      },
+      {
+        "lat": 7.011705,
+        "lng": 125.497903
+      },
+      {
+        "lat": 7.011657,
+        "lng": 125.49804
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Utility.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Utility Building entrance.",
+        "landmark": "Utility Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-4",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-4",
+    "name": "Exit Gate 1 (Main Road) → Building 4",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 4",
+    "waypoints": [
+      {
+        "lat": 7.012494,
+        "lng": 125.497573
+      },
+      {
+        "lat": 7.012495,
+        "lng": 125.497573
+      },
+      {
+        "lat": 7.012413,
+        "lng": 125.497646
+      },
+      {
+        "lat": 7.012413,
+        "lng": 125.497646
+      },
+      {
+        "lat": 7.012306,
+        "lng": 125.497573
+      },
+      {
+        "lat": 7.012009,
+        "lng": 125.497955
+      },
+      {
+        "lat": 7.01187,
+        "lng": 125.497908
+      },
+      {
+        "lat": 7.011854,
+        "lng": 125.497942
+      },
+      {
+        "lat": 7.011703,
+        "lng": 125.497903
+      },
+      {
+        "lat": 7.011703,
+        "lng": 125.497903
+      },
+      {
+        "lat": 7.011572,
+        "lng": 125.498254
+      },
+      {
+        "lat": 7.011572,
+        "lng": 125.498255
+      },
+      {
+        "lat": 7.011559,
+        "lng": 125.498248
+      },
+      {
+        "lat": 7.011559,
+        "lng": 125.498248
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 4.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 4 entrance.",
+        "landmark": "Bldg 4 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-3",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-3",
+    "name": "Exit Gate 1 (Main Road) → Building 3",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 3",
+    "waypoints": [
+      {
+        "lat": 7.012495,
+        "lng": 125.497575
+      },
+      {
+        "lat": 7.012415,
+        "lng": 125.497654
+      },
+      {
+        "lat": 7.012415,
+        "lng": 125.497655
+      },
+      {
+        "lat": 7.012303,
+        "lng": 125.497579
+      },
+      {
+        "lat": 7.012007,
+        "lng": 125.497953
+      },
+      {
+        "lat": 7.011867,
+        "lng": 125.497916
+      },
+      {
+        "lat": 7.011856,
+        "lng": 125.497941
+      },
+      {
+        "lat": 7.011705,
+        "lng": 125.497901
+      },
+      {
+        "lat": 7.011542,
+        "lng": 125.498343
+      },
+      {
+        "lat": 7.011558,
+        "lng": 125.498352
+      },
+      {
+        "lat": 7.011547,
+        "lng": 125.498376
+      },
+      {
+        "lat": 7.011547,
+        "lng": 125.498376
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 3.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 3 entrance.",
+        "landmark": "Bldg 3 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-1",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-1",
+    "name": "Exit Gate 1 (Main Road) → Building 1",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 1",
+    "waypoints": [
+      {
+        "lat": 7.012486,
+        "lng": 125.497564
+      },
+      {
+        "lat": 7.012411,
+        "lng": 125.49765
+      },
+      {
+        "lat": 7.012317,
+        "lng": 125.497573
+      },
+      {
+        "lat": 7.012093,
+        "lng": 125.497828
+      },
+      {
+        "lat": 7.012093,
+        "lng": 125.497828
+      },
+      {
+        "lat": 7.012153,
+        "lng": 125.49788
+      },
+      {
+        "lat": 7.012109,
+        "lng": 125.49792
+      },
+      {
+        "lat": 7.012141,
+        "lng": 125.497951
+      },
+      {
+        "lat": 7.012141,
+        "lng": 125.497951
+      },
+      {
+        "lat": 7.012141,
+        "lng": 125.497951
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 1.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 1 entrance.",
+        "landmark": "Bldg 1 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_building-9",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "building-9",
+    "name": "Exit Gate 1 (Main Road) → Building 9",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "Building 9",
+    "waypoints": [
+      {
+        "lat": 7.012481,
+        "lng": 125.497581
+      },
+      {
+        "lat": 7.012481,
+        "lng": 125.497581
+      },
+      {
+        "lat": 7.012417,
+        "lng": 125.497646
+      },
+      {
+        "lat": 7.012019,
+        "lng": 125.49732
+      },
+      {
+        "lat": 7.011935,
+        "lng": 125.497265
+      },
+      {
+        "lat": 7.01192,
+        "lng": 125.497247
+      },
+      {
+        "lat": 7.01192,
+        "lng": 125.497247
+      },
+      {
+        "lat": 7.01192,
+        "lng": 125.497247
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Bldg 9.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at Building 9 entrance.",
+        "landmark": "Bldg 9 Entrance"
+      }
+    ]
+  },
+  {
+    "id": "exit-gate-1_to_canteen",
+    "fromGateId": "exit-gate-1",
+    "toBuildingId": "canteen",
+    "name": "Exit Gate 1 (Main Road) → School Canteen",
+    "fromName": "Exit Gate 1 (Main Road)",
+    "toName": "School Canteen",
+    "waypoints": [
+      {
+        "lat": 7.012484,
+        "lng": 125.497571
+      },
+      {
+        "lat": 7.012484,
+        "lng": 125.497571
+      },
+      {
+        "lat": 7.012414,
+        "lng": 125.497657
+      },
+      {
+        "lat": 7.012304,
+        "lng": 125.497579
+      },
+      {
+        "lat": 7.012306,
+        "lng": 125.497613
+      },
+      {
+        "lat": 7.012306,
+        "lng": 125.497613
+      },
+      {
+        "lat": 7.012022,
+        "lng": 125.497953
+      },
+      {
+        "lat": 7.011872,
+        "lng": 125.49791
+      },
+      {
+        "lat": 7.011873,
+        "lng": 125.49791
+      },
+      {
+        "lat": 7.011839,
+        "lng": 125.497986
+      },
+      {
+        "lat": 7.011839,
+        "lng": 125.497986
+      }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "instruction": "Enter through Exit Gate 1 (Main Road) and follow the main walkway.",
+        "landmark": "Exit Gate 1 (Main Road)"
+      },
+      {
+        "id": "s2",
+        "instruction": "Proceed along pathway toward Canteen.",
+        "landmark": "Main Walkway"
+      },
+      {
+        "id": "s3",
+        "instruction": "Arrive at School Canteen entrance.",
+        "landmark": "Canteen Entrance"
+      }
+    ]
+  }
+]
