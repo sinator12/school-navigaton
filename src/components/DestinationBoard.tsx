@@ -27,7 +27,10 @@ export const DestinationBoard: React.FC<DestinationBoardProps> = ({
   const currentFloor = selectedFloor || floors[0] || null;
 
   return (
-    <div className="bg-white rounded-3xl shadow-2xl border-2 border-[#17324D]/15 w-full max-w-lg mx-auto p-4 md:p-5 animate-in slide-in-from-bottom duration-200 select-none space-y-3">
+    <div
+      style={{ backgroundColor: '#ffffff', opacity: 1 }}
+      className="rounded-3xl shadow-2xl border-2 border-[#17324D]/15 w-full max-w-lg mx-auto p-4 md:p-5 animate-in slide-in-from-bottom duration-200 select-none space-y-3"
+    >
       {/* Header */}
       <div className="flex items-start justify-between pb-3 border-b border-[#DCE3E7]">
         <div className="flex items-start gap-3">

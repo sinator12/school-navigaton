@@ -10,7 +10,7 @@ import {
   Save,
 } from 'lucide-react';
 import type { Building, CampusGate, Coordinate, CustomWalkingRoute, WalkingStep } from '../types/campus';
-import { BUILDINGS as DEFAULT_BUILDINGS, CAMPUS_CENTER, CAMPUS_GATES as DEFAULT_GATES, CAMPUS_ZOOM } from '../data/campusData';
+import { BUILDINGS as DEFAULT_BUILDINGS, CAMPUS_CENTER, CAMPUS_GATES as DEFAULT_GATES } from '../data/campusData';
 import { DEFAULT_WALKING_ROUTES } from '../data/walkingRoutes';
 import defaultWalkingRoutesJson from '../data/user_walking_routes.json';
 
@@ -34,11 +34,13 @@ export const CampusMap: React.FC<CampusMapProps> = ({
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
+  const tileLayerRef = useRef<L.TileLayer | null>(null);
   const polygonLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const routeLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const drawLayerGroupRef = useRef<L.LayerGroup | null>(null);
 
-  const [zoomLevel, setZoomLevel] = useState(CAMPUS_ZOOM);
+  const [zoomLevel, setZoomLevel] = useState(18);
+  const [mapType, setMapType] = useState<'satellite' | 'streets'>('satellite');
 
   // Buildings & Gates
   const [buildings] = useState<Building[]>(() => {
@@ -108,20 +110,14 @@ export const CampusMap: React.FC<CampusMapProps> = ({
 
     const map = L.map(mapContainerRef.current, {
       center: [CAMPUS_CENTER.lat, CAMPUS_CENTER.lng],
-      zoom: CAMPUS_ZOOM,
+      zoom: 18,
       zoomControl: false,
       attributionControl: false,
       maxZoom: 21,
-      minZoom: 16,
+      minZoom: 15,
     });
 
     mapInstanceRef.current = map;
-
-    // ArcGIS World Imagery
-    L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      { maxZoom: 21, maxNativeZoom: 19 }
-    ).addTo(map);
 
     polygonLayerGroupRef.current = L.layerGroup().addTo(map);
     routeLayerGroupRef.current = L.layerGroup().addTo(map);
@@ -134,6 +130,39 @@ export const CampusMap: React.FC<CampusMapProps> = ({
       mapInstanceRef.current = null;
     };
   }, []);
+
+  // ─── Tile Layer: maxNativeZoom: 18 ensures background NEVER cuts off or disappears on zoom ───
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+      tileLayerRef.current = null;
+    }
+
+    if (mapType === 'satellite') {
+      const satLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        {
+          maxZoom: 21,
+          maxNativeZoom: 18, // Cleanly stretches zoom 18 satellite tiles to zoom 19, 20, 21 so background never disappears!
+        }
+      );
+      satLayer.addTo(map);
+      tileLayerRef.current = satLayer;
+    } else {
+      const osmLayer = L.tileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+          maxZoom: 19,
+          attribution: '© OpenStreetMap',
+        }
+      );
+      osmLayer.addTo(map);
+      tileLayerRef.current = osmLayer;
+    }
+  }, [mapType]);
 
   // ─── 2. Render Calibrated Buildings & Gates ──────────────────
   useEffect(() => {
@@ -722,6 +751,14 @@ export const CampusMap: React.FC<CampusMapProps> = ({
         >
           <Footprints className="w-4 h-4 text-[#2878D0]" />
           <span>Calibrate Walking Guide</span>
+        </button>
+
+        <button
+          onClick={() => setMapType(mapType === 'satellite' ? 'streets' : 'satellite')}
+          className="bg-white hover:bg-[#F6F8F7] text-[#17324D] border border-[#DCE3E7] shadow-lg px-2.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5"
+          title="Toggle Satellite vs Street Map"
+        >
+          <span>{mapType === 'satellite' ? '🛰️ Satellite' : '🗺️ Streets'}</span>
         </button>
 
         <div className="bg-white/95 backdrop-blur-md px-2.5 py-2 rounded-xl border border-[#DCE3E7] shadow-md flex items-center gap-2 text-[11px] font-bold text-[#17324D] hidden sm:flex">
