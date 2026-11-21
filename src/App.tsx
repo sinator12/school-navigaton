@@ -14,11 +14,10 @@ import type { Building, CampusGate, CustomWalkingRoute, Floor, Room, SearchableI
 export function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  // Selected Entities: Default to Building 14 (Grade 8) with Section Yakan
-  const defaultBuilding = BUILDINGS.find((b) => b.id === 'building-14') || BUILDINGS[0];
-  const [selectedBuilding, setSelectedBuilding] = useState<Building | null>(defaultBuilding);
-  const [selectedFloor, setSelectedFloor] = useState<Floor | null>(defaultBuilding.floors[0]);
-  const [selectedRoom, setSelectedRoom] = useState<Room | null>(defaultBuilding.floors[0].rooms[0]); // Default to Yakan
+  // No pre-selected building on load — user taps a building or searches to begin
+  const [selectedBuilding, setSelectedBuilding] = useState<Building | null>(null);
+  const [selectedFloor, setSelectedFloor] = useState<Floor | null>(null);
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
   
   // Destination details state
   const [destinationItem, setDestinationItem] = useState<{
@@ -171,20 +170,22 @@ export function App() {
 
         {/* Building Details Bottom Sheet (When building is selected and not navigating) */}
         {!isNavigating && !destinationItem && selectedBuilding && (
-          <div className="absolute bottom-0 left-0 right-0 z-30 flex justify-center">
-            <BuildingDrawer
-              building={selectedBuilding}
-              selectedFloorId={selectedFloor?.id || null}
-              onSelectFloor={(floor) => {
-                setSelectedFloor(floor);
-                setSelectedRoom(floor.rooms[0] || null);
-              }}
-              selectedRoom={selectedRoom}
-              onSelectRoom={(room) => setSelectedRoom(room)}
-              onOpenFloorPlan={() => setIsFloorPlanOpen(true)}
-              onRequestDirections={handleStartDirections}
-              onClose={() => setSelectedBuilding(null)}
-            />
+          <div className="absolute bottom-0 left-0 right-0 z-30 flex justify-center pointer-events-none">
+            <div className="pointer-events-auto w-full">
+              <BuildingDrawer
+                building={selectedBuilding}
+                selectedFloorId={selectedFloor?.id || null}
+                onSelectFloor={(floor) => {
+                  setSelectedFloor(floor);
+                  setSelectedRoom(floor.rooms[0] || null);
+                }}
+                selectedRoom={selectedRoom}
+                onSelectRoom={(room) => setSelectedRoom(room)}
+                onOpenFloorPlan={() => setIsFloorPlanOpen(true)}
+                onRequestDirections={handleStartDirections}
+                onClose={() => setSelectedBuilding(null)}
+              />
+            </div>
           </div>
         )}
       </div>
