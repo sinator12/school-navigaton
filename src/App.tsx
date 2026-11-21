@@ -124,7 +124,7 @@ export function App() {
 
         {/* Floating Search Bar (Top Overlay) */}
         {!isNavigating && (
-          <div className="absolute top-4 left-4 right-4 max-w-lg mx-auto z-30">
+          <div className="absolute top-4 left-4 right-4 max-w-lg mx-auto" style={{ zIndex: 1000 }}>
             <SearchBar
               onSelectResult={handleSelectSearchResult}
               selectedCategory={selectedCategory}
@@ -135,7 +135,7 @@ export function App() {
 
         {/* Floating Active Directions Card (When Navigating) */}
         {isNavigating && selectedBuilding && (
-          <div className="absolute bottom-4 left-4 right-4 max-w-md mx-auto z-30">
+          <div className="absolute bottom-4 left-4 right-4 max-w-md mx-auto" style={{ zIndex: 1000 }}>
             <ActiveDirections
               destinationBuilding={selectedBuilding}
               destinationRoom={selectedRoom}
@@ -149,7 +149,7 @@ export function App() {
 
         {/* Unified Destination & Navigation Board (When Building or Section is Selected) */}
         {!isNavigating && selectedBuilding && (
-          <div className="absolute bottom-4 left-4 right-4 max-w-lg mx-auto z-30">
+          <div className="absolute bottom-4 left-4 right-4 max-w-lg mx-auto" style={{ zIndex: 1000 }}>
             <DestinationBoard
               building={selectedBuilding}
               selectedFloor={selectedFloor}

@@ -451,7 +451,7 @@ export const CampusMap: React.FC<CampusMapProps> = ({
 
       {/* ── Route Drawing Banner (Top Overlay) ── */}
       {isDrawingRoute && (
-        <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-[#17324D] text-white px-5 py-3 rounded-2xl shadow-2xl z-40 border-2 border-[#2878D0] flex flex-col sm:flex-row items-center gap-3 animate-in fade-in">
+        <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-[#17324D] text-white px-5 py-3 rounded-2xl shadow-2xl border-2 border-[#2878D0] flex flex-col sm:flex-row items-center gap-3 animate-in fade-in" style={{ zIndex: 1000 }}>
           <div className="flex items-center gap-2">
             <Footprints className="w-5 h-5 text-[#2878D0] animate-bounce" />
             <div>
@@ -498,7 +498,7 @@ export const CampusMap: React.FC<CampusMapProps> = ({
 
       {/* ── Walking Guideline Calibrator Drawer (Left Side) ── */}
       {isCalibrateOpen && (
-        <div className="absolute top-20 left-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-2xl border-2 border-[#17324D] w-88 max-w-[90vw] space-y-3 z-30 max-h-[82vh] overflow-y-auto animate-in slide-in-from-left duration-200">
+        <div className="absolute top-20 left-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-2xl border-2 border-[#17324D] w-88 max-w-[90vw] space-y-3 max-h-[82vh] overflow-y-auto animate-in slide-in-from-left duration-200" style={{ zIndex: 1000 }}>
           <div className="flex items-center justify-between border-b pb-2">
             <div>
               <h3 className="font-extrabold text-sm text-[#17324D] flex items-center gap-1.5">
@@ -708,7 +708,7 @@ export const CampusMap: React.FC<CampusMapProps> = ({
       {/* ── Floating Controls (Zoom + Calibrator Toggle) ── */}
       <div
         className="absolute right-4 flex flex-col gap-2"
-        style={{ zIndex: 25, bottom: isNavigating ? '8rem' : '2rem' }}
+        style={{ zIndex: 1000, bottom: isNavigating ? '8rem' : '2rem' }}
       >
         <button
           onClick={() => mapInstanceRef.current?.zoomIn()}
@@ -738,7 +738,7 @@ export const CampusMap: React.FC<CampusMapProps> = ({
       {/* ── Walking Calibrator & Coordinates Bar (Bottom-Left) ── */}
       <div
         className="absolute left-4 bottom-6 flex items-center gap-2"
-        style={{ zIndex: 25 }}
+        style={{ zIndex: 1000 }}
       >
         <button
           onClick={() => setIsCalibrateOpen(!isCalibrateOpen)}
