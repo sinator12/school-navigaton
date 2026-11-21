@@ -253,22 +253,35 @@ export const CampusMap: React.FC<CampusMapProps> = ({
 
     const entranceCoords = selectedBuilding.entrance?.coords ?? selectedBuilding.center;
 
-    // Find calibrated route
-    const candidateRoutes = walkingRoutes.filter((r) => {
-      if (r.toBuildingId === selectedBuilding.id) return true;
-      if (!r.waypoints || r.waypoints.length < 2) return false;
-      const last = r.waypoints[r.waypoints.length - 1];
-      const dEntrance = Math.hypot(last.lat - entranceCoords.lat, last.lng - entranceCoords.lng);
-      return dEntrance < 0.00065;
-    });
+    // Find calibrated route — PRIORITIZE exact toBuildingId match over proximity
+    const exactIdRoutes = walkingRoutes.filter(
+      (r) => r.toBuildingId === selectedBuilding.id && r.waypoints && r.waypoints.length >= 2
+    );
 
     let matchedRoute: CustomWalkingRoute | null = null;
-    if (candidateRoutes.length > 0) {
-      matchedRoute = candidateRoutes.reduce((best, r) => {
+
+    if (exactIdRoutes.length > 0) {
+      // Pick the exact-ID route whose start point is closest to the user/gate
+      matchedRoute = exactIdRoutes.reduce((best, r) => {
         const d = Math.hypot(startPoint[0] - r.waypoints[0].lat, startPoint[1] - r.waypoints[0].lng);
         const bd = Math.hypot(startPoint[0] - best.waypoints[0].lat, startPoint[1] - best.waypoints[0].lng);
         return d < bd ? r : best;
-      }, candidateRoutes[0]);
+      }, exactIdRoutes[0]);
+    } else {
+      // Fallback: find route whose endpoint is very close to the building entrance
+      const proximityRoutes = walkingRoutes.filter((r) => {
+        if (!r.waypoints || r.waypoints.length < 2) return false;
+        const last = r.waypoints[r.waypoints.length - 1];
+        const dEntrance = Math.hypot(last.lat - entranceCoords.lat, last.lng - entranceCoords.lng);
+        return dEntrance < 0.0003; // Tighter radius (~33m) to avoid matching nearby buildings
+      });
+      if (proximityRoutes.length > 0) {
+        matchedRoute = proximityRoutes.reduce((best, r) => {
+          const d = Math.hypot(startPoint[0] - r.waypoints[0].lat, startPoint[1] - r.waypoints[0].lng);
+          const bd = Math.hypot(startPoint[0] - best.waypoints[0].lat, startPoint[1] - best.waypoints[0].lng);
+          return d < bd ? r : best;
+        }, proximityRoutes[0]);
+      }
     }
 
     onActiveRouteChanged?.(matchedRoute);
