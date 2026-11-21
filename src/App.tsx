@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Header } from './components/Header';
 import { SearchBar } from './components/SearchBar';
 import { CampusMap } from './components/CampusMap';
-import { BuildingDrawer } from './components/BuildingDrawer';
+import { DestinationBoard } from './components/DestinationBoard';
 import { FloorPlanModal } from './components/FloorPlanModal';
-import { DestinationCard } from './components/DestinationCard';
 import { LocationModal } from './components/LocationModal';
 import { ActiveDirections } from './components/ActiveDirections';
 import { IndoorGuidance } from './components/IndoorGuidance';
@@ -14,20 +13,12 @@ import type { Building, CampusGate, CustomWalkingRoute, Floor, Room, SearchableI
 export function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  // Selected Building state
+  // Selected Destination Entities
   const [selectedBuilding, setSelectedBuilding] = useState<Building | null>(null);
   const [selectedFloor, setSelectedFloor] = useState<Floor | null>(null);
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
-  
-  // Destination details state
-  const [destinationItem, setDestinationItem] = useState<{
-    title: string;
-    building: Building;
-    floor: Floor;
-    room: Room | null;
-  } | null>(null);
 
-  // Modals & Navigation state
+  // Navigation & Modals State
   const [isFloorPlanOpen, setIsFloorPlanOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
@@ -35,16 +26,15 @@ export function App() {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [activeWalkingRoute, setActiveWalkingRoute] = useState<CustomWalkingRoute | null>(null);
 
-  // Handle building selection from map or search
+  // Handle building selection from map
   const handleSelectBuilding = (building: Building) => {
     setSelectedBuilding(building);
     const firstFloor = building.floors?.[0] || null;
     setSelectedFloor(firstFloor);
     setSelectedRoom(firstFloor?.rooms?.[0] || null);
-    setDestinationItem(null);
   };
 
-  // Handle search item selection
+  // Handle search item selection (Section, Room, Office, Facility)
   const handleSelectSearchResult = (item: SearchableItem) => {
     const targetBuilding = BUILDINGS.find((b) => b.id === item.buildingId);
     if (!targetBuilding) return;
@@ -53,22 +43,13 @@ export function App() {
 
     const targetFloor =
       targetBuilding.floors.find((f) => f.id === item.floorId) ||
-      targetBuilding.floors[0] || null;
+      targetBuilding.floors[0] ||
+      null;
     setSelectedFloor(targetFloor);
 
     const targetRoom =
       targetFloor?.rooms.find((r) => r.id === item.roomId) || null;
     setSelectedRoom(targetRoom);
-
-    // Open Destination Card
-    if (targetFloor) {
-      setDestinationItem({
-        title: item.title,
-        building: targetBuilding,
-        floor: targetFloor,
-        room: targetRoom,
-      });
-    }
   };
 
   // Start walking guide directly
@@ -92,7 +73,6 @@ export function App() {
           setIsNavigating(true);
         },
         () => {
-          // Fallback to Exit Gate 1 (Main Road)
           setUserLocation(CAMPUS_GATES[0].coords);
           setIsNavigating(true);
         },
@@ -119,7 +99,6 @@ export function App() {
           setSelectedBuilding(null);
           setSelectedFloor(null);
           setSelectedRoom(null);
-          setDestinationItem(null);
           setIsNavigating(false);
         }}
       />
@@ -154,7 +133,7 @@ export function App() {
           </div>
         )}
 
-        {/* Floating Active Directions Card (Bottom Overlay when Navigating) */}
+        {/* Floating Active Directions Card (When Navigating) */}
         {isNavigating && selectedBuilding && (
           <div className="absolute bottom-4 left-4 right-4 max-w-md mx-auto z-30">
             <ActiveDirections
@@ -168,43 +147,26 @@ export function App() {
           </div>
         )}
 
-        {/* Destination Details Card (When a search result is picked) */}
-        {!isNavigating && destinationItem && (
-          <div className="absolute bottom-4 left-4 right-4 max-w-md mx-auto z-30">
-            <DestinationCard
-              destinationName={destinationItem.title}
-              building={destinationItem.building}
-              floor={destinationItem.floor}
-              room={destinationItem.room}
+        {/* Unified Destination & Navigation Board (When Building or Section is Selected) */}
+        {!isNavigating && selectedBuilding && (
+          <div className="absolute bottom-4 left-4 right-4 max-w-lg mx-auto z-30">
+            <DestinationBoard
+              building={selectedBuilding}
+              selectedFloor={selectedFloor}
+              selectedRoom={selectedRoom}
+              onSelectFloor={(floor) => {
+                setSelectedFloor(floor);
+                setSelectedRoom(floor.rooms[0] || null);
+              }}
+              onSelectRoom={(room) => setSelectedRoom(room)}
+              onNavigate={handleStartDirections}
               onOpenFloorPlan={() => setIsFloorPlanOpen(true)}
-              onRequestDirections={handleStartDirections}
-              onClose={() => setDestinationItem(null)}
+              onClose={() => {
+                setSelectedBuilding(null);
+                setSelectedFloor(null);
+                setSelectedRoom(null);
+              }}
             />
-          </div>
-        )}
-
-        {/* Building Details Bottom Sheet (When building is selected and not navigating) */}
-        {!isNavigating && !destinationItem && selectedBuilding && (
-          <div className="absolute bottom-0 left-0 right-0 z-30 flex justify-center pointer-events-none">
-            <div className="pointer-events-auto w-full max-w-lg md:max-w-md">
-              <BuildingDrawer
-                building={selectedBuilding}
-                selectedFloorId={selectedFloor?.id || null}
-                onSelectFloor={(floor) => {
-                  setSelectedFloor(floor);
-                  setSelectedRoom(floor.rooms[0] || null);
-                }}
-                selectedRoom={selectedRoom}
-                onSelectRoom={(room) => setSelectedRoom(room)}
-                onOpenFloorPlan={() => setIsFloorPlanOpen(true)}
-                onRequestDirections={handleStartDirections}
-                onClose={() => {
-                  setSelectedBuilding(null);
-                  setSelectedFloor(null);
-                  setSelectedRoom(null);
-                }}
-              />
-            </div>
           </div>
         )}
       </div>
