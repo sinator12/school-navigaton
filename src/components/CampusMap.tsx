@@ -180,10 +180,12 @@ export const CampusMap: React.FC<CampusMapProps> = ({
         bldg.polygon.map((c) => [c.lat, c.lng] as [number, number]),
         {
           color: isSelected ? '#F2B544' : isBldg14 ? '#F2B544' : '#277A5B',
-          weight: isSelected ? 4 : isBldg14 ? 3 : 2,
+          weight: isSelected ? 4 : isBldg14 ? 3 : 2.5,
           fillColor: isSelected ? '#F2B544' : isBldg14 ? '#F2B544' : '#277A5B',
-          fillOpacity: isSelected ? 0.65 : isBldg14 ? 0.45 : 0.28,
+          // Raised from 0.28 → 0.38 so every building reads as tappable
+          fillOpacity: isSelected ? 0.65 : isBldg14 ? 0.45 : 0.38,
           interactive: !isDrawingRoute,
+          className: 'campus-building-shape',
         }
       );
 
@@ -193,24 +195,47 @@ export const CampusMap: React.FC<CampusMapProps> = ({
         onSelectBuilding(bldg);
       });
 
-      if (isSelected || isBldg14) {
-        polygon.bindTooltip(
-          `${isBldg14 ? '★ ' : ''}${bldg.shortName} (${bldg.floorsCount}F)`,
-          {
-            permanent: true,
-            direction: 'center',
-            className: isSelected ? 'campus-bldg-label selected-label' : 'campus-bldg-label',
-          }
-        );
-      } else {
-        polygon.bindTooltip(bldg.name, {
-          permanent: false,
+      // Hover affordance on desktop
+      polygon.on('mouseover', () => {
+        if (isDrawingRoute || isSelected) return;
+        polygon.setStyle({ fillOpacity: 0.55, weight: 3.5 });
+      });
+      polygon.on('mouseout', () => {
+        if (isDrawingRoute || isSelected) return;
+        polygon.setStyle({ fillOpacity: isBldg14 ? 0.45 : 0.38, weight: isBldg14 ? 3 : 2.5 });
+      });
+
+      // Permanent short label on EVERY building so users know what to tap
+      polygon.bindTooltip(
+        `${isBldg14 ? '★ ' : ''}${bldg.shortName}`,
+        {
+          permanent: true,
           direction: 'center',
-          className: 'campus-bldg-label',
-        });
-      }
+          className: isSelected ? 'campus-bldg-label selected-label' : 'campus-bldg-label',
+        }
+      );
 
       polygon.addTo(group);
+
+      // Centre tap target — guarantees a reachable hit area on mobile
+      const tapIcon = L.divIcon({
+        className: '',
+        html: `<div class="campus-tap-dot" role="button" aria-label="Open ${bldg.shortName}"></div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+      });
+      const tapMarker = L.marker([bldg.center.lat, bldg.center.lng], {
+        icon: tapIcon,
+        zIndexOffset: 400,
+        interactive: !isDrawingRoute,
+        keyboard: false,
+      });
+      tapMarker.on('click', (e) => {
+        if (isDrawingRoute) return;
+        L.DomEvent.stopPropagation(e);
+        onSelectBuilding(bldg);
+      });
+      tapMarker.addTo(group);
     });
 
     gates.forEach((gate) => {
@@ -226,13 +251,22 @@ export const CampusMap: React.FC<CampusMapProps> = ({
     });
   }, [buildings, gates, selectedBuilding, isNavigating, isDrawingRoute, onSelectBuilding]);
 
-  // ─── 3. Pan to Selected Building ─────────────────────────────
+  // ─── 3. Pan & fit to Selected Building ───────────────────────
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map || !selectedBuilding || isNavigating || isDrawingRoute) return;
-    map.panTo([selectedBuilding.center.lat, selectedBuilding.center.lng], {
-      animate: true,
-      duration: 0.45,
+
+    const bounds = L.latLngBounds(
+      selectedBuilding.polygon.map((c) => [c.lat, c.lng] as [number, number])
+    );
+
+    // Leave room at the bottom for the navigation panel (mobile sheet is taller)
+    const isSmall = window.innerWidth < 768;
+    map.flyToBounds(bounds, {
+      paddingTopLeft: L.point(20, 20),
+      paddingBottomRight: L.point(20, isSmall ? 340 : 120),
+      maxZoom: 20,
+      duration: 0.6,
     });
   }, [selectedBuilding, isNavigating, isDrawingRoute]);
 

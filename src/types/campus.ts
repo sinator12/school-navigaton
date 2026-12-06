@@ -23,6 +23,18 @@ export interface Room {
   };
   sectionId?: string;
   description?: string;
+
+  // ─── NEW: room information feature ───
+  /** Real photo of the room. Leave undefined when no real asset exists. */
+  imageUrl?: string;
+  /** Alt text / caption shown under the image or placeholder. */
+  imageCaption?: string;
+  /** Seating capacity, if known. */
+  capacity?: number;
+  /** e.g. ['Projector', 'Air-conditioned'] — only add when verified. */
+  facilities?: string[];
+  /** Nearest landmark inside the building, e.g. 'Beside the east stairwell'. */
+  landmark?: string;
 }
 
 export interface Floor {
@@ -98,3 +110,15 @@ export interface CustomWalkingRoute {
 }
 
 export type MapViewMode = 'satellite' | 'blueprint' | 'streets';
+
+/** Which step of the Building → Floor → Room flow is showing. */
+export type NavView = 'map' | 'floors' | 'rooms' | 'room-detail';
+
+/** Everything the room detail panel needs, resolved in one place. */
+export interface RoomDetail {
+  room: Room;
+  floor: Floor;
+  building: Building;
+  section: Section | null;
+  imageUrl: string | null;
+}

@@ -1,4 +1,21 @@
-import type { Building, CampusGate, SearchableItem, Section } from '../types/campus';
+import type { Building, CampusGate, Floor, Room, SearchableItem, Section } from '../types/campus';
+
+// ═══════════════════════════════════════════════════════════════
+// Floor-plan geometry helpers
+// The FloorPlanModal SVG canvas is viewBox="0 0 1000 600" with a
+// corridor band at y=270..330. Rooms must sit ABOVE (y<270) or
+// BELOW (y>330) that band. These presets keep every room legible.
+// ═══════════════════════════════════════════════════════════════
+export const ROOM_SLOTS = {
+  topLeft:    { x: 30,  y: 40,  width: 300, height: 220 },
+  topMid:     { x: 350, y: 40,  width: 300, height: 220 },
+  topRight:   { x: 670, y: 40,  width: 300, height: 220 },
+  bottomLeft: { x: 30,  y: 345, width: 300, height: 215 },
+  bottomMid:  { x: 350, y: 345, width: 300, height: 215 },
+  bottomRight:{ x: 670, y: 345, width: 300, height: 215 },
+  fullTop:    { x: 30,  y: 40,  width: 940, height: 220 },
+  fullBottom: { x: 30,  y: 345, width: 940, height: 215 },
+} as const;
 
 // ═══════════════════════════════════════════════════════════════
 // Real coordinates for Doña Carmen Denia National High School
@@ -71,7 +88,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '14',
     category: 'academic',
     description: 'Grade 8 Classrooms · Section Yakan · Central Campus',
-    floorsCount: 2,
+    floorsCount: 4,
     isHighlightedExample: true,
     center: { lat: 7.012107, lng: 125.497712 },
     entrance: {
@@ -99,8 +116,9 @@ export const BUILDINGS: Building[] = [
             roomNumber: 'Rm 101',
             type: 'classroom',
             sectionId: 'sec-yakan',
-            description: 'Section Yakan · Target Classroom',
-            bounds: { x: 20, y: 30, width: 280, height: 230 },
+            description: 'Grade 8 homeroom. Target classroom used in the campus demo route.',
+            landmark: 'First door on the left from the north corridor entrance.',
+            bounds: ROOM_SLOTS.topLeft,
           },
           {
             id: 'b14-102',
@@ -108,15 +126,9 @@ export const BUILDINGS: Building[] = [
             name: 'Grade 8 Section 2',
             roomNumber: 'Rm 102',
             type: 'classroom',
-            bounds: { x: 320, y: 30, width: 280, height: 230 },
-          },
-          {
-            id: 'b14-103',
-            floorId: 'b14-f1',
-            name: 'Grade 8 Section 3',
-            roomNumber: 'Rm 103',
-            type: 'classroom',
-            bounds: { x: 620, y: 30, width: 360, height: 230 },
+            description: 'Grade 8 classroom on the ground floor, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
           },
         ],
       },
@@ -132,15 +144,45 @@ export const BUILDINGS: Building[] = [
             name: 'Grade 8 Section 4',
             roomNumber: 'Rm 201',
             type: 'classroom',
-            bounds: { x: 20, y: 30, width: 300, height: 230 },
+            description: 'Grade 8 classroom on the 2nd floor.',
+            landmark: 'Top of the east stairwell, first door.',
+            bounds: ROOM_SLOTS.topLeft,
           },
+        ],
+      },
+      {
+        id: 'b14-f3',
+        buildingId: 'building-14',
+        label: '3rd Floor',
+        order: 3,
+        rooms: [
           {
-            id: 'b14-202',
-            floorId: 'b14-f2',
+            id: 'b14-301',
+            floorId: 'b14-f3',
             name: 'Grade 8 Section 5',
-            roomNumber: 'Rm 202',
+            roomNumber: 'Rm 301',
             type: 'classroom',
-            bounds: { x: 340, y: 30, width: 300, height: 230 },
+            description: 'Grade 8 classroom on the 3rd floor.',
+            landmark: 'Top of the 3rd-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b14-f4',
+        buildingId: 'building-14',
+        label: '4th Floor',
+        order: 4,
+        rooms: [
+          {
+            id: 'b14-401',
+            floorId: 'b14-f4',
+            name: 'Grade 8 Section 6',
+            roomNumber: 'Rm 401',
+            type: 'classroom',
+            description: 'Grade 8 classroom on the 4th floor.',
+            landmark: 'Top of the 4th-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
           },
         ],
       },
@@ -181,7 +223,29 @@ export const BUILDINGS: Building[] = [
             name: 'Main Court & Stage',
             roomNumber: 'Arena',
             type: 'facility',
-            bounds: { x: 30, y: 30, width: 940, height: 540 },
+            description: 'Covered court used for assemblies, PE classes and school programs.',
+            landmark: 'Straight ahead from the south entrance.',
+            bounds: ROOM_SLOTS.fullTop,
+          },
+          {
+            id: 'gym-storage',
+            floorId: 'gym-f1',
+            name: 'Sports Equipment Room',
+            roomNumber: 'GYM-02',
+            type: 'facility',
+            description: 'Storage for PE and sports equipment.',
+            landmark: 'Left side of the stage.',
+            bounds: ROOM_SLOTS.bottomLeft,
+          },
+          {
+            id: 'gym-office',
+            floorId: 'gym-f1',
+            name: 'Gym Coordinator Office',
+            roomNumber: 'GYM-03',
+            type: 'office',
+            description: 'Office of the gymnasium coordinator.',
+            landmark: 'Right side of the stage.',
+            bounds: ROOM_SLOTS.bottomRight,
           },
         ],
       },
@@ -196,7 +260,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '10',
     category: 'academic',
     description: 'Academic Building along Main Road · North-West',
-    floorsCount: 2,
+    floorsCount: 4,
     center: { lat: 7.012221, lng: 125.497373 },
     entrance: {
       id: 'ent-10',
@@ -217,8 +281,65 @@ export const BUILDINGS: Building[] = [
         label: '1st Floor',
         order: 1,
         rooms: [
-          { id: 'b10-101', floorId: 'b10-f1', name: 'Classroom 10-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 30, y: 40, width: 300, height: 500 } },
-          { id: 'b10-102', floorId: 'b10-f1', name: 'Classroom 10-2', roomNumber: 'Rm 102', type: 'classroom', bounds: { x: 350, y: 40, width: 300, height: 500 } },
+          {
+            id: 'b10-101', floorId: 'b10-f1', name: 'Classroom 10-1', roomNumber: 'Rm 101',
+            type: 'classroom',
+            description: 'Ground-floor classroom facing Main Road.',
+            landmark: 'First room from the east entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b10-102', floorId: 'b10-f1', name: 'Classroom 10-2', roomNumber: 'Rm 102',
+            type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b10-f2',
+        buildingId: 'building-10',
+        label: '2nd Floor',
+        order: 2,
+        rooms: [
+          {
+            id: 'b10-201', floorId: 'b10-f2', name: 'Classroom 10-3', roomNumber: 'Rm 201',
+            type: 'classroom',
+            description: '2nd-floor classroom facing Main Road.',
+            landmark: 'Top of the stairs, turn left.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b10-f3',
+        buildingId: 'building-10',
+        label: '3rd Floor',
+        order: 3,
+        rooms: [
+          {
+            id: 'b10-301', floorId: 'b10-f3', name: 'Classroom 10-4', roomNumber: 'Rm 301',
+            type: 'classroom',
+            description: '3rd-floor classroom facing Main Road.',
+            landmark: 'Top of the 3rd-floor stairs, turn left.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b10-f4',
+        buildingId: 'building-10',
+        label: '4th Floor',
+        order: 4,
+        rooms: [
+          {
+            id: 'b10-401', floorId: 'b10-f4', name: 'Classroom 10-5', roomNumber: 'Rm 401',
+            type: 'classroom',
+            description: '4th-floor classroom facing Main Road.',
+            landmark: 'Top of the 4th-floor stairs, turn left.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -232,7 +353,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '13',
     category: 'academic',
     description: 'Academic Classrooms · Central Campus',
-    floorsCount: 2,
+    floorsCount: 4,
     center: { lat: 7.011988, lng: 125.497676 },
     entrance: {
       id: 'ent-13',
@@ -252,7 +373,65 @@ export const BUILDINGS: Building[] = [
         label: '1st Floor',
         order: 1,
         rooms: [
-          { id: 'b13-101', floorId: 'b13-f1', name: 'Classroom 13-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 30, y: 40, width: 440, height: 500 } },
+          {
+            id: 'b13-101', floorId: 'b13-f1', name: 'Classroom 13-1', roomNumber: 'Rm 101',
+            type: 'classroom',
+            description: 'Ground-floor classroom in the central campus block.',
+            landmark: 'Nearest room to the building entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b13-102', floorId: 'b13-f1', name: 'Classroom 13-2', roomNumber: 'Rm 102',
+            type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b13-f2',
+        buildingId: 'building-13',
+        label: '2nd Floor',
+        order: 2,
+        rooms: [
+          {
+            id: 'b13-201', floorId: 'b13-f2', name: 'Classroom 13-3', roomNumber: 'Rm 201',
+            type: 'classroom',
+            description: '2nd-floor classroom in the central campus block.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b13-f3',
+        buildingId: 'building-13',
+        label: '3rd Floor',
+        order: 3,
+        rooms: [
+          {
+            id: 'b13-301', floorId: 'b13-f3', name: 'Classroom 13-4', roomNumber: 'Rm 301',
+            type: 'classroom',
+            description: '3rd-floor classroom in the central campus block.',
+            landmark: 'Top of the 3rd-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b13-f4',
+        buildingId: 'building-13',
+        label: '4th Floor',
+        order: 4,
+        rooms: [
+          {
+            id: 'b13-401', floorId: 'b13-f4', name: 'Classroom 13-5', roomNumber: 'Rm 401',
+            type: 'classroom',
+            description: '4th-floor classroom in the central campus block.',
+            landmark: 'Top of the 4th-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -266,7 +445,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '12',
     category: 'academic',
     description: 'Academic Classrooms · West Central Campus',
-    floorsCount: 2,
+    floorsCount: 4,
     center: { lat: 7.011917, lng: 125.497556 },
     entrance: {
       id: 'ent-12',
@@ -286,7 +465,65 @@ export const BUILDINGS: Building[] = [
         label: '1st Floor',
         order: 1,
         rooms: [
-          { id: 'b12-101', floorId: 'b12-f1', name: 'Classroom 12-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 40, y: 40, width: 440, height: 500 } },
+          {
+            id: 'b12-101', floorId: 'b12-f1', name: 'Classroom 12-1', roomNumber: 'Rm 101',
+            type: 'classroom',
+            description: 'Ground-floor classroom, west central campus.',
+            landmark: 'Nearest room to the building entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b12-102', floorId: 'b12-f1', name: 'Classroom 12-2', roomNumber: 'Rm 102',
+            type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b12-f2',
+        buildingId: 'building-12',
+        label: '2nd Floor',
+        order: 2,
+        rooms: [
+          {
+            id: 'b12-201', floorId: 'b12-f2', name: 'Classroom 12-3', roomNumber: 'Rm 201',
+            type: 'classroom',
+            description: '2nd-floor classroom, west central campus.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b12-f3',
+        buildingId: 'building-12',
+        label: '3rd Floor',
+        order: 3,
+        rooms: [
+          {
+            id: 'b12-301', floorId: 'b12-f3', name: 'Classroom 12-4', roomNumber: 'Rm 301',
+            type: 'classroom',
+            description: '3rd-floor classroom, west central campus.',
+            landmark: 'Top of the 3rd-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b12-f4',
+        buildingId: 'building-12',
+        label: '4th Floor',
+        order: 4,
+        rooms: [
+          {
+            id: 'b12-401', floorId: 'b12-f4', name: 'Classroom 12-5', roomNumber: 'Rm 401',
+            type: 'classroom',
+            description: '4th-floor classroom, west central campus.',
+            landmark: 'Top of the 4th-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -320,7 +557,35 @@ export const BUILDINGS: Building[] = [
         label: '1st Floor',
         order: 1,
         rooms: [
-          { id: 'b9-101', floorId: 'b9-f1', name: 'Classroom 9-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 40, y: 40, width: 900, height: 500 } },
+          {
+            id: 'b9-101', floorId: 'b9-f1', name: 'Classroom 9-1', roomNumber: 'Rm 101',
+            type: 'classroom',
+            description: 'Ground-floor classroom on the west perimeter, near Gate 2.',
+            landmark: 'Closest room to Exit Gate 2.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b9-102', floorId: 'b9-f1', name: 'Classroom 9-2', roomNumber: 'Rm 102',
+            type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b9-f2',
+        buildingId: 'building-9',
+        label: '2nd Floor',
+        order: 2,
+        rooms: [
+          {
+            id: 'b9-201', floorId: 'b9-f2', name: 'Classroom 9-3', roomNumber: 'Rm 201',
+            type: 'classroom',
+            description: 'Upper-floor classroom on the west perimeter.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -334,7 +599,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '1',
     category: 'academic',
     description: 'Academic Building · North-East Campus',
-    floorsCount: 2,
+    floorsCount: 4,
     center: { lat: 7.012093, lng: 125.498086 },
     entrance: {
       id: 'ent-1',
@@ -354,7 +619,65 @@ export const BUILDINGS: Building[] = [
         label: '1st Floor',
         order: 1,
         rooms: [
-          { id: 'b1-101', floorId: 'b1-f1', name: 'Classroom 1-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 30, y: 40, width: 440, height: 500 } },
+          {
+            id: 'b1-101', floorId: 'b1-f1', name: 'Classroom 1-1', roomNumber: 'Rm 101',
+            type: 'classroom',
+            description: 'Ground-floor classroom, north-east campus.',
+            landmark: 'Nearest room to the building entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b1-102', floorId: 'b1-f1', name: 'Classroom 1-2', roomNumber: 'Rm 102',
+            type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b1-f2',
+        buildingId: 'building-1',
+        label: '2nd Floor',
+        order: 2,
+        rooms: [
+          {
+            id: 'b1-201', floorId: 'b1-f2', name: 'Classroom 1-3', roomNumber: 'Rm 201',
+            type: 'classroom',
+            description: '2nd-floor classroom, north-east campus.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b1-f3',
+        buildingId: 'building-1',
+        label: '3rd Floor',
+        order: 3,
+        rooms: [
+          {
+            id: 'b1-301', floorId: 'b1-f3', name: 'Classroom 1-4', roomNumber: 'Rm 301',
+            type: 'classroom',
+            description: '3rd-floor classroom, north-east campus.',
+            landmark: 'Top of the 3rd-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b1-f4',
+        buildingId: 'building-1',
+        label: '4th Floor',
+        order: 4,
+        rooms: [
+          {
+            id: 'b1-401', floorId: 'b1-f4', name: 'Classroom 1-5', roomNumber: 'Rm 401',
+            type: 'classroom',
+            description: '4th-floor classroom, north-east campus.',
+            landmark: 'Top of the 4th-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -390,7 +713,27 @@ export const BUILDINGS: Building[] = [
         label: 'Ground Floor',
         order: 1,
         rooms: [
-          { id: 'func-hall', floorId: 'func-f1', name: 'Function Hall', roomNumber: 'Main Hall', type: 'facility', bounds: { x: 30, y: 30, width: 940, height: 540 } },
+          {
+            id: 'func-hall', floorId: 'func-f1', name: 'Function Hall', roomNumber: 'Main Hall',
+            type: 'facility',
+            description: 'Main hall used for events, meetings and special functions.',
+            landmark: 'Straight ahead from the west entrance.',
+            bounds: ROOM_SLOTS.fullTop,
+          },
+          {
+            id: 'func-prep', floorId: 'func-f1', name: 'Preparation Room', roomNumber: 'FR-02',
+            type: 'facility',
+            description: 'Preparation and staging room beside the main hall.',
+            landmark: 'Left of the main hall doors.',
+            bounds: ROOM_SLOTS.bottomLeft,
+          },
+          {
+            id: 'func-storage', floorId: 'func-f1', name: 'Function Room Storage', roomNumber: 'FR-03',
+            type: 'facility',
+            description: 'Storage for chairs, tables and event equipment.',
+            landmark: 'Right of the main hall doors.',
+            bounds: ROOM_SLOTS.bottomRight,
+          },
         ],
       },
     ],
@@ -404,7 +747,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '2',
     category: 'academic',
     description: 'Academic Building · East Campus',
-    floorsCount: 2,
+    floorsCount: 4,
     center: { lat: 7.011724, lng: 125.498334 },
     entrance: {
       id: 'ent-2',
@@ -419,12 +762,53 @@ export const BUILDINGS: Building[] = [
     ],
     floors: [
       {
-        id: 'b2-f1',
-        buildingId: 'building-2',
-        label: '1st Floor',
-        order: 1,
+        id: 'b2-f1', buildingId: 'building-2', label: '1st Floor', order: 1,
         rooms: [
-          { id: 'b2-101', floorId: 'b2-f1', name: 'Classroom 2-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 40, y: 40, width: 440, height: 500 } },
+          {
+            id: 'b2-101', floorId: 'b2-f1', name: 'Classroom 2-1', roomNumber: 'Rm 101', type: 'classroom',
+            description: 'Ground-floor classroom, east campus.',
+            landmark: 'Nearest room to the building entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b2-102', floorId: 'b2-f1', name: 'Classroom 2-2', roomNumber: 'Rm 102', type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b2-f2', buildingId: 'building-2', label: '2nd Floor', order: 2,
+        rooms: [
+          {
+            id: 'b2-201', floorId: 'b2-f2', name: 'Classroom 2-3', roomNumber: 'Rm 201', type: 'classroom',
+            description: '2nd-floor classroom, east campus.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b2-f3', buildingId: 'building-2', label: '3rd Floor', order: 3,
+        rooms: [
+          {
+            id: 'b2-301', floorId: 'b2-f3', name: 'Classroom 2-4', roomNumber: 'Rm 301', type: 'classroom',
+            description: '3rd-floor classroom, east campus.',
+            landmark: 'Top of the 3rd-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b2-f4', buildingId: 'building-2', label: '4th Floor', order: 4,
+        rooms: [
+          {
+            id: 'b2-401', floorId: 'b2-f4', name: 'Classroom 2-5', roomNumber: 'Rm 401', type: 'classroom',
+            description: '4th-floor classroom, east campus.',
+            landmark: 'Top of the 4th-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -454,12 +838,31 @@ export const BUILDINGS: Building[] = [
     ],
     floors: [
       {
-        id: 'b3-f1',
-        buildingId: 'building-3',
-        label: '1st Floor',
-        order: 1,
+        id: 'b3-f1', buildingId: 'building-3', label: '1st Floor', order: 1,
         rooms: [
-          { id: 'b3-101', floorId: 'b3-f1', name: 'Classroom 3-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 40, y: 40, width: 440, height: 500 } },
+          {
+            id: 'b3-101', floorId: 'b3-f1', name: 'Classroom 3-1', roomNumber: 'Rm 101', type: 'classroom',
+            description: 'Ground-floor classroom, south-east perimeter.',
+            landmark: 'Nearest room to the building entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b3-102', floorId: 'b3-f1', name: 'Classroom 3-2', roomNumber: 'Rm 102', type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b3-f2', buildingId: 'building-3', label: '2nd Floor', order: 2,
+        rooms: [
+          {
+            id: 'b3-201', floorId: 'b3-f2', name: 'Classroom 3-3', roomNumber: 'Rm 201', type: 'classroom',
+            description: 'Upper-floor classroom, south-east perimeter.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -473,7 +876,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '4',
     category: 'academic',
     description: 'Academic Building · South Campus',
-    floorsCount: 2,
+    floorsCount: 4,
     center: { lat: 7.011489, lng: 125.49831 },
     entrance: {
       id: 'ent-4',
@@ -488,12 +891,53 @@ export const BUILDINGS: Building[] = [
     ],
     floors: [
       {
-        id: 'b4-f1',
-        buildingId: 'building-4',
-        label: '1st Floor',
-        order: 1,
+        id: 'b4-f1', buildingId: 'building-4', label: '1st Floor', order: 1,
         rooms: [
-          { id: 'b4-101', floorId: 'b4-f1', name: 'Classroom 4-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 40, y: 40, width: 440, height: 500 } },
+          {
+            id: 'b4-101', floorId: 'b4-f1', name: 'Classroom 4-1', roomNumber: 'Rm 101', type: 'classroom',
+            description: 'Ground-floor classroom, south campus.',
+            landmark: 'Nearest room to the building entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b4-102', floorId: 'b4-f1', name: 'Classroom 4-2', roomNumber: 'Rm 102', type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b4-f2', buildingId: 'building-4', label: '2nd Floor', order: 2,
+        rooms: [
+          {
+            id: 'b4-201', floorId: 'b4-f2', name: 'Classroom 4-3', roomNumber: 'Rm 201', type: 'classroom',
+            description: '2nd-floor classroom, south campus.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b4-f3', buildingId: 'building-4', label: '3rd Floor', order: 3,
+        rooms: [
+          {
+            id: 'b4-301', floorId: 'b4-f3', name: 'Classroom 4-4', roomNumber: 'Rm 301', type: 'classroom',
+            description: '3rd-floor classroom, south campus.',
+            landmark: 'Top of the 3rd-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b4-f4', buildingId: 'building-4', label: '4th Floor', order: 4,
+        rooms: [
+          {
+            id: 'b4-401', floorId: 'b4-f4', name: 'Classroom 4-5', roomNumber: 'Rm 401', type: 'classroom',
+            description: '4th-floor classroom, south campus.',
+            landmark: 'Top of the 4th-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -507,7 +951,7 @@ export const BUILDINGS: Building[] = [
     buildingNumber: '5',
     category: 'academic',
     description: 'Academic Building · South Campus near Gate 3',
-    floorsCount: 2,
+    floorsCount: 4,
     center: { lat: 7.011602, lng: 125.498022 },
     entrance: {
       id: 'ent-5',
@@ -522,12 +966,53 @@ export const BUILDINGS: Building[] = [
     ],
     floors: [
       {
-        id: 'b5-f1',
-        buildingId: 'building-5',
-        label: '1st Floor',
-        order: 1,
+        id: 'b5-f1', buildingId: 'building-5', label: '1st Floor', order: 1,
         rooms: [
-          { id: 'b5-101', floorId: 'b5-f1', name: 'Classroom 5-1', roomNumber: 'Rm 101', type: 'classroom', bounds: { x: 40, y: 40, width: 440, height: 500 } },
+          {
+            id: 'b5-101', floorId: 'b5-f1', name: 'Classroom 5-1', roomNumber: 'Rm 101', type: 'classroom',
+            description: 'Ground-floor classroom, south campus near Gate 3.',
+            landmark: 'Nearest room to the north entrance.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+          {
+            id: 'b5-102', floorId: 'b5-f1', name: 'Classroom 5-2', roomNumber: 'Rm 102', type: 'classroom',
+            description: 'Ground-floor classroom, middle bay.',
+            landmark: 'Middle of the ground-floor corridor.',
+            bounds: ROOM_SLOTS.topMid,
+          },
+        ],
+      },
+      {
+        id: 'b5-f2', buildingId: 'building-5', label: '2nd Floor', order: 2,
+        rooms: [
+          {
+            id: 'b5-201', floorId: 'b5-f2', name: 'Classroom 5-3', roomNumber: 'Rm 201', type: 'classroom',
+            description: '2nd-floor classroom, south campus near Gate 3.',
+            landmark: 'Top of the stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b5-f3', buildingId: 'building-5', label: '3rd Floor', order: 3,
+        rooms: [
+          {
+            id: 'b5-301', floorId: 'b5-f3', name: 'Classroom 5-4', roomNumber: 'Rm 301', type: 'classroom',
+            description: '3rd-floor classroom, south campus near Gate 3.',
+            landmark: 'Top of the 3rd-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
+        ],
+      },
+      {
+        id: 'b5-f4', buildingId: 'building-5', label: '4th Floor', order: 4,
+        rooms: [
+          {
+            id: 'b5-401', floorId: 'b5-f4', name: 'Classroom 5-5', roomNumber: 'Rm 401', type: 'classroom',
+            description: '4th-floor classroom, south campus near Gate 3.',
+            landmark: 'Top of the 4th-floor stairs, first door.',
+            bounds: ROOM_SLOTS.topLeft,
+          },
         ],
       },
     ],
@@ -560,7 +1045,24 @@ export const BUILDINGS: Building[] = [
         label: 'Ground Floor',
         order: 1,
         rooms: [
-          { id: 'can-hall', floorId: 'can-f1', name: 'Dining Hall', roomNumber: 'Main', type: 'facility', bounds: { x: 30, y: 30, width: 940, height: 540 } },
+          {
+            id: 'can-hall', floorId: 'can-f1', name: 'Dining Hall', roomNumber: 'Main', type: 'facility',
+            description: 'Main student and visitor dining area.',
+            landmark: 'Straight ahead from the main entrance.',
+            bounds: ROOM_SLOTS.fullTop,
+          },
+          {
+            id: 'can-counter', floorId: 'can-f1', name: 'Food Counter', roomNumber: 'CAN-02', type: 'facility',
+            description: 'Serving counter and refreshment stalls.',
+            landmark: 'Left side of the dining hall.',
+            bounds: ROOM_SLOTS.bottomLeft,
+          },
+          {
+            id: 'can-kitchen', floorId: 'can-f1', name: 'Canteen Kitchen', roomNumber: 'CAN-03', type: 'facility',
+            description: 'Food preparation and storage area.',
+            landmark: 'Right side behind the serving counter.',
+            bounds: ROOM_SLOTS.bottomRight,
+          },
         ],
       },
     ],
@@ -593,7 +1095,24 @@ export const BUILDINGS: Building[] = [
         label: 'Ground Floor',
         order: 1,
         rooms: [
-          { id: 'util-main', floorId: 'util-f1', name: 'Utility Workshop', roomNumber: 'Main', type: 'facility', bounds: { x: 30, y: 30, width: 940, height: 540 } },
+          {
+            id: 'util-main', floorId: 'util-f1', name: 'Utility Workshop', roomNumber: 'Main', type: 'facility',
+            description: 'Main maintenance and campus facilities workshop.',
+            landmark: 'Straight ahead from the utility entrance.',
+            bounds: ROOM_SLOTS.fullTop,
+          },
+          {
+            id: 'util-tools', floorId: 'util-f1', name: 'Tool & Supply Room', roomNumber: 'UTL-02', type: 'facility',
+            description: 'Storage for campus maintenance tools and supplies.',
+            landmark: 'Left side of the workshop.',
+            bounds: ROOM_SLOTS.bottomLeft,
+          },
+          {
+            id: 'util-office', floorId: 'util-f1', name: 'Maintenance Office', roomNumber: 'UTL-03', type: 'office',
+            description: 'Facilities and maintenance staff office.',
+            landmark: 'Right side of the workshop.',
+            bounds: ROOM_SLOTS.bottomRight,
+          },
         ],
       },
     ],
@@ -697,3 +1216,86 @@ export const SEARCH_INDEX: SearchableItem[] = [
     roomId: 'b5-101',
   },
 ];
+
+
+// ═══════════════════════════════════════════════════════════════
+// LOOKUP HELPERS
+// ═══════════════════════════════════════════════════════════════
+export const getBuildingById = (id: string): Building | null =>
+  BUILDINGS.find((b) => b.id === id) ?? null;
+
+export const getFloorById = (floorId: string): Floor | null => {
+  for (const b of BUILDINGS) {
+    const f = b.floors.find((fl) => fl.id === floorId);
+    if (f) return f;
+  }
+  return null;
+};
+
+export const getRoomById = (roomId: string): Room | null => {
+  for (const b of BUILDINGS) {
+    for (const f of b.floors) {
+      const r = f.rooms.find((rm) => rm.id === roomId);
+      if (r) return r;
+    }
+  }
+  return null;
+};
+
+/** Floors sorted bottom-to-top for display (1F first). */
+export const getSortedFloors = (building: Building): Floor[] =>
+  [...building.floors].sort((a, b) => a.order - b.order);
+
+/** Total rooms in a building — used for the floor card subtitle. */
+export const countRooms = (building: Building): number =>
+  building.floors.reduce((sum, f) => sum + f.rooms.length, 0);
+
+/** Real Section record for a room, or null. Never invents a section. */
+export const getSectionForRoom = (room: Room): Section | null => {
+  if (!room.sectionId) return null;
+  return SECTIONS.find((s) => s.id === room.sectionId) ?? null;
+};
+
+// ═══════════════════════════════════════════════════════════════
+// DEV-ONLY DATA INTEGRITY CHECK
+// Verifies: unique ids, floor↔room linkage, 3 rooms per building.
+// ═══════════════════════════════════════════════════════════════
+if (import.meta.env.DEV) {
+  const seenRoomIds = new Set<string>();
+  const seenFloorIds = new Set<string>();
+
+  BUILDINGS.forEach((b) => {
+    if (b.floorsCount !== b.floors.length) {
+      console.warn(
+        `[campusData] ${b.id}: floorsCount=${b.floorsCount} but floors.length=${b.floors.length}`
+      );
+    }
+
+    let roomTotal = 0;
+    b.floors.forEach((f) => {
+      if (seenFloorIds.has(f.id)) console.warn(`[campusData] duplicate floor id: ${f.id}`);
+      seenFloorIds.add(f.id);
+
+      if (f.buildingId !== b.id) {
+        console.warn(`[campusData] floor ${f.id} has buildingId=${f.buildingId}, expected ${b.id}`);
+      }
+
+      if (f.rooms.length === 0) {
+        console.warn(`[campusData] floor ${f.id} has no rooms`);
+      }
+
+      f.rooms.forEach((r) => {
+        roomTotal += 1;
+        if (seenRoomIds.has(r.id)) console.warn(`[campusData] duplicate room id: ${r.id}`);
+        seenRoomIds.add(r.id);
+        if (r.floorId !== f.id) {
+          console.warn(`[campusData] room ${r.id} has floorId=${r.floorId}, expected ${f.id}`);
+        }
+      });
+    });
+
+    if (roomTotal < 3) {
+      console.warn(`[campusData] ${b.id} has ${roomTotal} rooms, expected at least 3`);
+    }
+  });
+}

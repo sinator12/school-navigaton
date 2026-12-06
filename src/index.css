@@ -86,3 +86,83 @@ body {
     opacity: 0;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   Building → Floor → Room navigation
+   ═══════════════════════════════════════════════════════════ */
+
+/* Centre tap target on every building polygon */
+.campus-tap-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.campus-tap-dot:hover {
+  transform: scale(1.18);
+  background: rgba(242, 181, 68, 0.55);
+}
+
+/* Building label readability over satellite tiles */
+.campus-bldg-label {
+  background: rgba(23, 50, 77, 0.78) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  padding: 2px 7px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  white-space: nowrap;
+}
+.campus-bldg-label::before { display: none !important; }
+.campus-bldg-label.selected-label {
+  background: #f2b544 !important;
+  color: #17324d !important;
+}
+
+/* Panel: slide up on mobile, fade in on desktop */
+.nav-panel {
+  animation: navPanelIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* iOS home indicator safe area */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@keyframes navPanelIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Each step cross-fades inside the panel */
+.nav-step {
+  animation: navStepIn 0.18s ease-out both;
+}
+@keyframes navStepIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel, .nav-step { animation: none !important; }
+  .campus-tap-dot { transition: none !important; }
+}
+
+/* Scroll areas inside the panel should not rubber-band the page */
+.nav-panel .overflow-y-auto {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile: panel is a true bottom sheet flush to the edges */
+@media (max-width: 767px) {
+  .nav-panel {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
+  }
+}
